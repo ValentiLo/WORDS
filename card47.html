@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Pics to words. Игра для изучения иностранных языков</title>
+ 
+  <link rel="stylesheet" href="styleSclad.css">
+   <!-- React и ReactDOM через CDN -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    
+    <!-- Babel для трансформации JSX -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script src="data.jsx"></script>
+</head>
+<body>
+    <div class="cont">
+    <div> 
+        <ul> 
+        <li><a href="card1.html">Тема 1</a></li>
+        <li><a href="card2.html">Тема 2</a></li>
+        <li><a href="card3.html">Тема 3</a></li>
+        <li><a href="card4.html">Тема 4</a></li>
+        <li><a href="card5.html">Тема 5</a></li>
+        <li><a href="card6.html">Тема 6</a></li>
+        <li><a href="card7.html">Тема 7</a></li>
+        <li><a href="card8.html">Тема 8</a></li>
+        <li><a href="card9.html">Тема 9</a></li>
+        <li><a href="card10.html">Тема 10</a></li>
+        <li><a href="card11.html">Тема 11</a></li>
+        <li><a href="card12.html">Тема 12</a></li>
+        <li><a href="card13.html">Тема 13</a></li>
+        <li><a href="card14.html">Тема 14</a></li>
+        <li><a href="card15.html">Тема 15</a></li>
+        <li><a href="card16.html">Тема 16</a></li>
+        <li><a href="card17.html">Тема 17</a></li>
+        <li><a href="card18.html">Тема 18</a></li>
+        <li><a href="card19.html">Тема 19</a></li>
+        <li><a href="card20.html">Тема 20</a></li>
+        <li><a href="card21.html">Тема 21</a></li>
+        <li><a href="card22.html">Тема 22</a></li>
+        <li><a href="card23.html">Тема 23</a></li>
+        <li><a href="card24.html">Тема 24</a></li>
+        <li><a href="card25.html">Тема 25</a></li>
+        <li><a href="card26.html">Тема 26</a></li>
+        <li><a href="card27.html">Тема 27</a></li>
+        <li><a href="card28.html">Тема 28</a></li>
+        <li><a href="card29.html">Тема 29</a></li>
+        <li><a href="card30.html">Тема 30</a></li>
+        <li><a href="card31.html">Тема 31</a></li>
+        <li><a href="card32.html">Тема 32</a></li>
+        <li><a href="card33.html">Тема 33</a></li>
+        <li><a href="card34.html">Тема 34</a></li>
+        <li><a href="card35.html">Тема 35</a></li>
+        <li><a href="card36.html">Тема 36</a></li>
+        <li><a href="card37.html">Тема 37</a></li>
+        <li><a href="card38.html">Тема 38</a></li>
+        <li><a href="card39.html">Тема 39</a></li>
+        <li><a href="card40.html">Тема 40</a></li>
+        <li><a href="card41.html">Тема 41</a></li>
+        <li><a href="card42.html">Тема 42</a></li>
+        <li><a href="card43.html">Тема 43</a></li>
+        <li><a href="card44.html">Тема 44</a></li>
+        <li><a href="card45.html">Тема 45</a></li>
+        <li><a href="card46.html">Тема 46</a></li>
+        <li><a href="card47.html">Тема 47</a></li>
+        <li><a href="card48.html">Тема 48</a></li>
+        <li><a href="card49.html">Тема 49</a></li>
+        <li><a href="figma1.html">Тема 50</a></li>
+    </ul>
+</div>
+  <div id="root" class="marg"></div></div>
+   
+  
+  <div class="marg">
+<p></p>
+<p></p>
+<p></p>
+  </div>
+  <img src="sclad47.png" alt="">
+  <div id="root"></div>
+  <script type="text/babel">
+    const container = document.getElementById('root');
+    const root = ReactDOM.createRoot(container);
+    root.render(<App getWords={getWords} results={results}/>);
+
+    function App({getWords, results = []}) {
+      const [page, setPage] = React.useState(AppRoute.Initial);
+      const [result, setResult] = React.useState(0);
+      const [words, setWords] = React.useState([]);
+      const showResults = (wordsCount) => {
+        setResult(wordsCount);
+        setPage(AppRoute.Results);
+      };
+      const handleReset = () => {
+        setPage(AppRoute.Game);
+      };
+      const handleStart = (type) => {
+        const words = getWords(type);
+        setWords(words);
+        setPage(AppRoute.Game);
+      };
+      const getPage = (route) => {
+        switch (route) {
+          case AppRoute.Initial:
+            return <InitialPage onStart={handleStart} />;
+          case AppRoute.Game:
+            return <GamePage words={words} onShowResults={showResults} />;
+          case AppRoute.Results:
+            return (
+              <ResultsPage
+                current={result}
+                onResetGame={handleReset}
+                results={results}
+              />
+            );
+          default:
+            return null;
+        }
+      };
+      return getPage(page);
+    }
+
+    function InitialPage({onStart}) {
+      const handleStart = (type) => {
+        onStart(type);
+      };
+      const buttons = GAME_TYPES.map(({ icon, label, type }) => (
+        <button
+          key={icon}
+          onClick={() => handleStart(type)}
+          className={`ico-button ico-button-${icon}`}
+          type="button"
+        >
+          {label}
+        </button>
+      ));
+      return (
+        <section className="rules">
+          <img src="img/pics-to-words.svg" width="340" height="48" alt="Pics to words"/>
+          <h2>Добро пожаловать!</h2>
+          <h3>Правила игры</h3>
+          <ul className="rules-list">
+            <li>Игра предназначена для разучивания слов иностранного языка.</li>
+            <li>В наборе есть пары карточек – со словом и рисунком.</li>
+            <li>Нужно выбрать карточку с рисунком и подходящую ей со словом.</li>
+            <li>Если карточки совпали — они становятся недоступными для выбора.</li>
+          </ul>
+          {buttons}
+        </section>
+      );
+    }
+
+    function ResultsPage({results, current, onResetGame}) {
+      const sortedResults = [
+        ...results,
+        {name: 'Ваш результат', steps: current}
+      ].sort((a, b) => b.steps - a.steps);
+      const resultsRows = sortedResults.map(({ name, steps }, index) => (
+        <tr key={name} className={`result-table-row ${steps === current ? 'active' : ''}`}>
+          <td>{index + 1}</td>
+          <td>{name}</td>
+          <td>{steps}</td>
+        </tr>
+      ));
+      return (
+        <section className="result">
+          <img src="img/pics-to-words.svg" width="340" height="48" alt="Pics to words"/>
+          <h2>Лучшие результаты</h2>
+          <table className="result-table">
+            <thead>
+              <tr className="result-table-row">
+                <th>Место</th>
+                <th>Имя</th>
+                <th>Очки</th>
+              </tr>
+            </thead>
+            <tbody>
+              {resultsRows}
+            </tbody>
+          </table>
+          <button onClick={onResetGame} className="button" type="button">Новая игра</button>
+        </section>
+      );
+    }
+
+    const useGame = (words) => {
+      const [finishedItems, setFinishedItems] = React.useState([]);
+      const [stepsCount, setStepsCount] = React.useState(0);
+
+      const checkItems = (firstItem, secondItem) => {
+        const firstWord = words.find(({id}) => id === firstItem);
+        const secondWord = words.find(({id}) => id === secondItem);
+        if (firstWord.type === secondWord.type) {
+          return;
+        }
+        if (firstWord.token === secondWord.token) {
+          setFinishedItems((items) => [...items, firstItem, secondItem]);
+        }
+        setStepsCount((i) => i + 1);
+      };
+
+      const errorsCount = stepsCount - finishedItems.length / 2;
+      const lives = LIVES_COUNT - errorsCount;
+      const isWin = finishedItems.length === words.length;
+      const isGameOver = isWin || lives === 0;
+      return {
+        finishedItems,
+        checkItems,
+        errorsCount,
+        isGameOver,
+        isWin
+      };
+    };
+
+    function GamePage({words = [], onShowResults}) {
+      const {
+        finishedItems,
+        checkItems,
+        errorsCount,
+        isGameOver,
+        isWin
+      } = useGame(words);
+
+      const wordsDeclension = getDeclension({
+        count: finishedItems.length / 2,
+        one: 'слово', few: 'слова', many: 'слов'
+      });
+
+      const modalClassName = isWin ? '' : 'modal-box-lose';
+      const modalCaption = isWin ? 'Победа' : 'Поражение';
+      const modalDescription = `Вы нашли ${wordsDeclension}`;
+
+      const handleResultsClick = () => {
+        onShowResults(finishedItems.length / 2);
+      };
+
+      return (
+        <section className="game">
+          <GameHeader value={finishedItems.length} max={words.length} errorsCount={errorsCount} />
+          <Grid words={words} finishedItems={finishedItems} checkItems={checkItems} />
+          {isGameOver && (
+            <Modal className={modalClassName}>
+              <h3 className="modal-caption">{modalCaption}</h3>
+              <p className="modal-description">{modalDescription}</p>
+              <button onClick={handleResultsClick} className="button" type="button">Результаты</button>
+            </Modal>
+          )}
+        </section>
+      );
+    }
+
+    function GameHeader({value, max, errorsCount}) {
+      return (
+        <>
+          <img src="img/pics-to-words.svg" width="112" height="16" alt="Pics to words"/>
+          <Progress value={value} max={max} />
+          <Hearts count={LIVES_COUNT} value={errorsCount}/>
+        </>
+      );
+    }
+
+    function Hearts({count = 0, value = 0}) {
+      return (
+        <p className="hit-points-indicator">
+          {Array(count).fill(null).map((_, i) => (
+            <span className={i < value ? 'hit-points-used' : 'hit-points-unused'}></span>
+          ))}
+        </p>
+      );
+    }
+
+    function Progress({value, max}) {
+      return (
+        <div className="progress-wrapper">
+          <div className="progress" style={{width: `${(max - value) / max * 100}%`}}>
+          </div>
+        </div>
+      );
+    }
+
+    function Modal({children, className}) {
+      return (
+        <div className="modal">
+          <div className={`modal-box ${className}`}>
+            {children}
+          </div>
+        </div>
+      );
+    }
+
+    function Grid({words, finishedItems, checkItems}) {
+      const [selectedItems, setSelectedItems] = React.useState([]);
+
+      const handleCardClick = (id) => {
+        if (selectedItems.includes(id)) {
+          return;
+        }
+        switch (selectedItems.length) {
+          case 0:
+            setSelectedItems([id]);
+            break;
+          case 1:
+            setSelectedItems((items) => [...items, id]);
+            checkItems(selectedItems[0], id);
+            setTimeout(() => {
+              setSelectedItems([]);
+            }, TIMEOUT);
+            break;
+          default:
+            setSelectedItems([]);
+        }
+      };
+
+      const cards = words.map((item) => (
+        <Card
+          key={item.id}
+          item={item}
+          isSelected={selectedItems.includes(item.id)}
+          isFinished={finishedItems.includes(item.id)}
+          isChecking={selectedItems.length === 2}
+          onCardClick={handleCardClick}
+        />
+      ));
+      return (
+        <ul className="cards">
+          {cards}
+        </ul>
+      );
+    }
+
+    function Card({item, isSelected, isFinished, onCardClick, isChecking}) {
+      const {type, url, word: text, id} = item;
+      const content = type === 'image'
+        ? <img src={url} width="185" height="100" alt=""/>
+        : <span>{text}</span>;
+
+      const showError = isChecking && isSelected && !isFinished;
+
+      const className = `card ${
+        isSelected ? 'selected' : ''
+      } ${
+        isFinished ? 'disabled' : ''
+      } ${
+        showError ? 'error' : ''
+      }`;
+
+      const handleClick = () => {
+        if (isFinished) {
+          return;
+        }
+        onCardClick(id);
+      };
+
+      return (
+        <li onClick={handleClick} className={className}>
+          {content}
+        </li>
+      );
+    }
+  </script>
+  
+</body>
+</html>
